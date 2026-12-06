@@ -1,267 +1,442 @@
-# MERN Stack Development (`R1US701B`) — Complete Lab Guide
+# MERN Stack Development (`R1US701B`) — Complete Step-by-Step Lab Manual
 
 **Student:** Shruti  
 **Admission No:** `23SCSE1011712`  
 **Section:** `52`  
 **University:** Galgotias University, Greater Noida  
+**GitHub Repository:** https://github.com/ubosachin/shruti-exp.git
 
 ---
 
-## Global Prerequisites (System Requirements)
+## Step 0: Clone & Common Prerequisites (Ek Baar Setup)
 
-| Tool | Required For | Notes |
-|---|---|---|
-| **Web Browser** (Chrome / Safari / Edge) | Exp 1–4, 7–9, 11–12 | Required to view HTML/React apps |
-| **Node.js (v18+) & npm** | Exp 4–9, 12 (and optional local server for Exp 11) | Run `node -v` and `npm -v` to verify |
-| **MongoDB Community Server** (`mongod` on `127.0.0.1:27017`) | Exp 5, 6, 7, 8, 9 | Must be running before starting any backend (`npm start`), unless using a MongoDB Atlas `DATABASE_URL` in `.env` |
-| **Postman / Thunder Client / `curl`** | Exp 5, 6 (and API testing in Exp 7–9) | Exp 5 & 6 are backend-only APIs with no frontend UI |
-| **OpenWeatherMap API Key** | Exp 3 | Required for live weather fetch in `Experiment-03-Weather-Info-System/index.html` |
+### 1. Repository Clone Karein
+```bash
+git clone https://github.com/ubosachin/shruti-exp.git
+cd shruti-exp
+```
 
-> **Important Note on `node_modules`:** Code folders are clean and do not ship with `node_modules`. For any Node/React folder, run `npm install` inside that folder once before running `npm start` or `npm run dev`.
+### 2. Software Check Karein
+```bash
+node -v        # Node.js v18+ hona chahiye (Exp 4-9, 12 ke liye)
+npm -v         # npm hona chahiye
+mongod --version   # MongoDB Community Server (Exp 5-9 ke liye)
+```
+
+### 3. MongoDB Start Karein (Sirf Exp 5, 6, 7, 8, 9 Ke Liye Zaroori)
+Agar local MongoDB chalani ho:
+- **macOS (Homebrew):**
+  ```bash
+  brew services start mongodb-community
+  ```
+- **Ubuntu / Linux:**
+  ```bash
+  sudo systemctl start mongod
+  ```
+- **Windows:** Services app me `MongoDB Server (MongoDB)` start karein (ya `net start MongoDB`).
+- **Verify MongoDB:**
+  ```bash
+  mongosh --eval "db.runCommand({ ping: 1 })"
+  # Output: { ok: 1 }
+  ```
+*(Note: Agar local MongoDB nahi hai, toh kisi bhi backend ke `.env` me MongoDB Atlas ki `DATABASE_URL=mongodb+srv://...` daal kar chala sakte hain.)*
 
 ---
 
 ## Quick Overview Table
 
-| Exp | Folder Name | Type | Frontend Port | Backend Port | MongoDB Needed? |
+| Exp | Folder Name | Type | Frontend URL | Backend URL | MongoDB? |
 |---|---|---|---|---|---|
-| 1 | `Experiment-01-Portfolio-Homepage` | Static HTML/CSS | Direct file (`index.html`) | — | No |
-| 2 | `Experiment-02-College-Website` | Static HTML/CSS | Direct file (`index.html`) | — | No |
-| 3 | `Experiment-03-Weather-Info-System` | HTML/CSS/JS + Fetch API | Direct file (`index.html`) | — | No |
-| 4 | `Experiment-04-Student-Portal-Router` | React 18 + Router v6 (Vite) | `5173` | — | No |
-| 5 | `Experiment-05-Online-Library-REST-API` | Node + Express + MongoDB API | — (API only) | `4005` | **Yes** |
-| 6 | `Experiment-06-JWT-Auth-API` | Node + Express + JWT + MongoDB | — (API only) | `4006` | **Yes** |
-| 7 | `Experiment-07-Employee-Document-Management` | Full-Stack MERN + Multer | `5175` | `4007` | **Yes** |
-| 8 | `Experiment-08-Student-Course-Registration` | Full-Stack MERN | `5176` | `4008` | **Yes** |
-| 9 | `Experiment-09-LibraTrack-MERN-App` | Full-Stack MERN (Production) | `5177` | `4009` | **Yes** |
-| 10 | `Experiment-10-Cloud-Deployment-Report` | Deployment Configs & Report | Docs/Config only | — | Atlas (for deploy) |
-| 11 | `Experiment-11-Student-Info-ES6` | HTML + CSS + ES6 Modules | Local HTTP server (e.g. `5500`/`8080`) | — | No |
-| 12 | `Experiment-12-Student-Dashboard-Components` | React 18 Components (Vite) | `5173` | — | No |
+| 1 | `Experiment-01-Portfolio-Homepage` | Static HTML5/CSS3 | File open (`index.html`) | — | No |
+| 2 | `Experiment-02-College-Website` | Static HTML5/CSS3 | File open (`index.html`) | — | No |
+| 3 | `Experiment-03-Weather-Info-System` | HTML + Fetch API | File open (`index.html`) | — | No |
+| 4 | `Experiment-04-Student-Portal-Router` | React 18 + Router v6 | `http://localhost:5173` | — | No |
+| 5 | `Experiment-05-Online-Library-REST-API` | Node + Express API | — (API only) | `http://localhost:4005/api/v1` | **Yes** |
+| 6 | `Experiment-06-JWT-Auth-API` | Node + Express + JWT | — (API only) | `http://localhost:4006/api/v1/auth` | **Yes** |
+| 7 | `Experiment-07-Employee-Document-Management` | MERN + Multer | `http://localhost:5175` | `http://localhost:4007/api/v1` | **Yes** |
+| 8 | `Experiment-08-Student-Course-Registration` | MERN Stack | `http://localhost:5176` | `http://localhost:4008/api/v1` | **Yes** |
+| 9 | `Experiment-09-LibraTrack-MERN-App` | Production MERN | `http://localhost:5177` | `http://localhost:4009/api/v1` | **Yes** |
+| 10 | `Experiment-10-Cloud-Deployment-Report` | Cloud Docs & Config | Docs/Manifests only | — | Atlas (for deploy) |
+| 11 | `Experiment-11-Student-Info-ES6` | HTML + ES6 Modules | `http://localhost:8080` | — | No |
+| 12 | `Experiment-12-Student-Dashboard-Components` | React 18 Components | `http://localhost:5173` | — | No |
 
 ---
 
-## Experiment-Wise Detailed Guide
+## Experiment 1 — Personal Portfolio Homepage (HTML5 Semantic Elements)
 
-### Experiment 1 — Personal Portfolio Homepage (HTML5 Semantic Elements)
 - **Folder:** `Experiment-01-Portfolio-Homepage/`
 - **Files:** `index.html`
-- **Kaise Run Hoga:**
-  - Double-click `Experiment-01-Portfolio-Homepage/index.html` (or open in any browser).
-  - No `npm install`, no server, no database needed.
-- **Kya Hoga (Features):**
-  - Semantic HTML5 structure (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`) displaying Shruti's profile, education, skills, projects, and `mailto:shruti0916choudhary@gmail.com` link.
-- **Kya Nahi Hoga:**
-  - Backend form submission or database persistence nahi hai; contact section static email/phone links dikhata hai.
+
+### Step-by-Step Kaise Run Hoga
+1. File Explorer / Finder me `Experiment-01-Portfolio-Homepage/` folder kholein.
+2. `index.html` par double-click karein (ya Chrome/Safari me open karein).
+3. Terminal se open karne ke liye:
+   ```bash
+   # macOS:
+   open Experiment-01-Portfolio-Homepage/index.html
+   # Windows:
+   start Experiment-01-Portfolio-Homepage/index.html
+   ```
+4. Top navbar links (`Home`, `Education`, `Skills`, `Projects`, `Contact`) par click karke smooth scrolling test karein.
+
+- **Kya Hoga:** Semantic HTML5 portfolio (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`) Shruti ki details aur `mailto:shruti0916choudhary@gmail.com` ke saath render hoga.
+- **Kya Nahi Hoga:** Koi backend, database, ya contact form submission nahi hai (static HTML/CSS page hai).
 
 ---
 
-### Experiment 2 — Responsive College Website Homepage (Flexbox & CSS Grid)
+## Experiment 2 — Responsive College Website Homepage (Flexbox & CSS Grid)
+
 - **Folder:** `Experiment-02-College-Website/`
 - **Files:** `index.html`
-- **Kaise Run Hoga:**
-  - Open `Experiment-02-College-Website/index.html` in a browser.
-- **Kya Hoga (Features):**
-  - Flexbox navigation bar, hero banner (`Explore More` button linking to `galgotiasuniversity.edu.in`), 3-column CSS Grid for `Our Schools`, Flexbox `Campus Gallery`, and responsive mobile breakpoints (`768px`, `480px`).
-- **Kya Nahi Hoga:**
-  - Agar internet off hai toh Unsplash background/gallery photos load nahi hongi (HTML/CSS layout fir bhi kaam karega). Multi-page routing nahi hai (single-page anchor links hain).
+
+### Step-by-Step Kaise Run Hoga
+1. `Experiment-02-College-Website/index.html` ko browser me open karein:
+   ```bash
+   # macOS:
+   open Experiment-02-College-Website/index.html
+   # Windows:
+   start Experiment-02-College-Website/index.html
+   ```
+2. Browser window ko resize karke (ya DevTools `Cmd+Opt+I` / `F12` -> Mobile view) responsive layout check karein (`768px` par 2 columns aur `480px` par 1 column).
+3. Hero section me **Explore More** button click karne par `https://www.galgotiasuniversity.edu.in/` open hota hai.
+
+- **Kya Hoga:** Flexbox navbar, hero banner, 3-column CSS Grid (`Our Schools`), aur Flexbox `Campus Gallery` render hoga.
+- **Kya Nahi Hoga:** Offline hone par Unsplash URLs se images load nahi hongi; alag routes nahi hain (single-page layout hai).
 
 ---
 
-### Experiment 3 — Weather Information System (Fetch API & OpenWeather API)
+## Experiment 3 — Weather Information System (Fetch API & OpenWeather API)
+
 - **Folder:** `Experiment-03-Weather-Info-System/`
 - **Files:** `index.html`
-- **Setup Before Running:**
-  - `index.html` me line 401 par `const apiKey = "YOUR_API_KEY";` hai — isme apni valid OpenWeatherMap API key daalein.
-- **Kaise Run Hoga:**
-  - API key daalne ke baad `Experiment-03-Weather-Info-System/index.html` ko browser me open karein, city name enter karein, aur **Search** (ya Enter) dabayein.
-- **Kya Hoga (Features):**
-  - Live current temperature, feels-like, humidity, wind speed, visibility, pressure, cloudiness, sunrise/sunset timings, aur 5-day weather forecast cards render hote hain.
-- **Kya Nahi Hoga:**
-  - Agar `"YOUR_API_KEY"` replace nahi kiya ya internet nahi hai, toh live weather data nahi aayega aur `"City not found. Please try again!"` error message dikhega.
+
+### Step-by-Step Kaise Run Hoga
+1. **API Key Set Karein (Zaroori):**
+   - `Experiment-03-Weather-Info-System/index.html` open karein.
+   - Line `401` par `const apiKey = "YOUR_API_KEY";` dhoondein.
+   - `"YOUR_API_KEY"` ki jagah apni OpenWeatherMap API key paste karein aur file save karein.
+2. **Browser me Open Karein:**
+   ```bash
+   open Experiment-03-Weather-Info-System/index.html
+   ```
+3. **Test Karein:**
+   - Search box me city name (e.g., `Greater Noida` ya `Delhi`) type karein.
+   - **Search** button click karein (ya `Enter` dabayein).
+
+- **Kya Hoga:** Live temperature, feels like, humidity, wind speed, visibility, pressure, cloudiness, sunrise/sunset timings, aur 5-day forecast cards dikhenge.
+- **Kya Nahi Hoga:** Bina valid OpenWeather API key daale (ya internet ke bina) live data nahi aayega aur `"City not found. Please try again!"` error dikhega.
 
 ---
 
-### Experiment 4 — Student Portal with React Router (`StudentDesk 2.0`)
+## Experiment 4 — Student Portal Using React Router (`StudentDesk 2.0`)
+
 - **Folder:** `Experiment-04-Student-Portal-Router/frontend/`
-- **Kaise Run Hoga:**
-  ```bash
-  cd Experiment-04-Student-Portal-Router/frontend
-  npm install
-  npm run dev
-  ```
-  Browser me Vite URL open karein (default `http://localhost:5173`).
-- **Kya Hoga (Features):**
-  - Split Login & New Student Sign Up portal (`/login`) pre-configured for **Shruti (`23SCSE1011712`, Sec 52)**, Lab Coordinator (`Ananya Sharma`), aur Faculty Mentor (`Dr. R. K. Verma`).
-  - Protected routes (`/dashboard`, `/courses`, `/courses/:courseId`, `/profile`) using `ProtectedRoute` + `Outlet`.
-  - Light/Dark theme toggle, EN/Hindi language switch, live course search/category filter, aur editable profile page.
-- **Kya Nahi Hoga:**
-  - Yeh frontend-only React Router experiment hai: backend/MongoDB nahi hai, isliye page refresh karne par in-memory login state reset ho kar `/login` par wapas aa jayega.
+
+### Step-by-Step Kaise Run Hoga
+1. Frontend folder me jaayein:
+   ```bash
+   cd Experiment-04-Student-Portal-Router/frontend
+   ```
+2. Dependencies install karein:
+   ```bash
+   npm install
+   ```
+3. Vite development server start karein:
+   ```bash
+   npm run dev
+   ```
+4. Terminal me dikhe URL (usually `http://localhost:5173`) ko browser me open karein (automatically `/login` par redirect hoga).
+5. **Portal Use Karein:**
+   - **Student Portal** card selected hai (`23SCSE1011712` / Shruti prefilled) — **Enter Student Portal** button click karein (ya `Lab Coordinator` / `Faculty Mentor` card select karein, ya `New Student Sign Up` tab try karein).
+   - Sidebar se **Dashboard** (`/dashboard`), **Registered Courses** (`/courses`), **Inspect / Open Details** (`/courses/R1US701B`), aur **Student Profile** (`/profile`) test karein.
+   - Top bar se `EN/HI` language toggle aur Light/Dark theme toggle test karein.
+
+- **Kya Hoga:** Full React Router v6 client-side navigation + `ProtectedRoute` guard + toast notifications chalenge.
+- **Kya Nahi Hoga:** Backend/MongoDB connected nahi hai — browser page refresh (`F5`) karne par React memory state reset ho kar wapas `/login` par chala jayega.
 
 ---
 
-### Experiment 5 — Online Library REST API (Collaborative API Design)
+## Experiment 5 — Online Library REST API (Node.js + Express + MongoDB)
+
 - **Folder:** `Experiment-05-Online-Library-REST-API/`
 - **Files:** `API_SPEC.md`, `backend/`
-- **Kaise Run Hoga:**
-  1. Ensure MongoDB local server (`127.0.0.1:27017`) chal raha hai.
-  2. Start backend:
+
+### Step-by-Step Kaise Run Hoga
+1. Ensure karein ki MongoDB (`127.0.0.1:27017`) chal raha hai (Step 0 dekhein).
+2. Backend folder me jaayein aur `.env` banayein:
+   ```bash
+   cd Experiment-05-Online-Library-REST-API/backend
+   cp .env.example .env
+   ```
+3. Dependencies install karein:
+   ```bash
+   npm install
+   ```
+4. Server start karein:
+   ```bash
+   npm start
+   ```
+   Output dikhega: `MongoDB connected for Online Library REST API` aur `Online Library API running on port 4005`.
+5. **Doosre Terminal (ya Postman) se APIs Test Karein:**
+   - **Step 5a — Health Check:**
      ```bash
-     cd Experiment-05-Online-Library-REST-API/backend
-     npm install
-     npm start
+     curl http://localhost:4005/api/v1/health
      ```
-  3. Server runs at `http://localhost:4005/api/v1`.
-- **Main Endpoints (`API_SPEC.md`):**
-  - `GET /api/v1/health`
-  - `POST /api/v1/books`, `GET /api/v1/books?search=&category=&page=1&limit=10`, `GET/PUT/DELETE /api/v1/books/:id`
-  - `POST /api/v1/members`, `GET /api/v1/members`, `GET /api/v1/members/:id`
-  - `POST /api/v1/borrow/issue`, `PUT /api/v1/borrow/return/:id`, `GET /api/v1/borrow`
-- **Kya Hoga:**
-  - Book CRUD, regex search + pagination, atomic copy decrement (`availableCopies > 0`), duplicate active borrow prevention (`409`), aur book return par stock increment.
-- **Kya Nahi Hoga:**
-  - Isme frontend UI aur JWT login middleware nahi hai — testing `curl` ya Postman se karni hogi. Bina running MongoDB ke server start nahi hoga.
+   - **Step 5b — Book Add Karein (`201 Created`):**
+     ```bash
+     curl -X POST http://localhost:4005/api/v1/books \
+       -H "Content-Type: application/json" \
+       -d '{"title":"Full-Stack React & Node","author":"Anthony Accomazzo","isbn":"978-0991344628","category":"Web Development","totalCopies":4}'
+     ```
+   - **Step 5c — Books Search Karein (`200 OK`):**
+     ```bash
+     curl "http://localhost:4005/api/v1/books?search=React"
+     ```
+   - **Step 5d — Member Register Karein (`201 Created`):**
+     ```bash
+     curl -X POST http://localhost:4005/api/v1/members \
+       -H "Content-Type: application/json" \
+       -d '{"name":"Shruti","email":"shruti0916choudhary@gmail.com","admissionNo":"23SCSE1011712","department":"CSE"}'
+     ```
+   - **Step 5e — Book Issue & Return (`<BOOK_ID>`, `<MEMBER_ID>`, `<BORROW_ID>` JSON response se copy karein):**
+     ```bash
+     curl -X POST http://localhost:4005/api/v1/borrow/issue \
+       -H "Content-Type: application/json" \
+       -d '{"bookId":"<BOOK_ID>","memberId":"<MEMBER_ID>","days":14}'
+
+     curl -X PUT http://localhost:4005/api/v1/borrow/return/<BORROW_ID>
+     ```
+
+- **Kya Hoga:** Sabhi CRUD, search, pagination, atomic copy decrement, aur return endpoints MongoDB ke saath kaam karenge.
+- **Kya Nahi Hoga:** Is experiment me koi frontend UI ya JWT login nahi hai; browser me sirf `/api/v1/health` aur GET routes dikhenge, POST/PUT ke liye `curl`/Postman use karna hoga.
 
 ---
 
-### Experiment 6 — Login and Registration APIs with JWT Authentication
+## Experiment 6 — Login & Registration APIs Using JWT Authentication
+
 - **Folder:** `Experiment-06-JWT-Auth-API/backend/`
-- **Kaise Run Hoga:**
-  1. Ensure MongoDB (`127.0.0.1:27017`) chal raha hai.
-  2. Start backend:
+
+### Step-by-Step Kaise Run Hoga
+1. Ensure karein ki MongoDB (`127.0.0.1:27017`) chal raha hai.
+2. Backend folder me jaayein aur `.env` banayein:
+   ```bash
+   cd Experiment-06-JWT-Auth-API/backend
+   cp .env.example .env
+   ```
+3. Dependencies install karein aur server start karein:
+   ```bash
+   npm install
+   npm start
+   ```
+   Output: `MongoDB connected for JWT Auth API` aur `JWT Auth API running on port 4006`.
+4. **Doosre Terminal / Postman se Test Karein:**
+   - **Step 4a — Student Register (`201` + JWT token milega):**
      ```bash
-     cd Experiment-06-JWT-Auth-API/backend
-     npm install
-     npm start
+     curl -X POST http://localhost:4006/api/v1/auth/register \
+       -H "Content-Type: application/json" \
+       -d '{"name":"Shruti","email":"shruti0916choudhary@gmail.com","password":"password123","role":"student","admissionNo":"23SCSE1011712"}'
      ```
-  3. Server runs at `http://localhost:4006/api/v1/auth`.
-- **Main Endpoints:**
-  - `POST /api/v1/auth/register` — Password `bcryptjs` (10 rounds) se hash hota hai aur JWT token return hota hai.
-  - `POST /api/v1/auth/login` — Credentials verify karke JWT token deta hai.
-  - `GET /api/v1/auth/profile` — Protected route (`Authorization: Bearer <token>`, missing/invalid token par `401`).
-  - `GET /api/v1/auth/admin` — Role-guarded route (`role === "admin"` zaroori; student token par `403`).
-- **Kya Nahi Hoga:**
-  - Isme frontend UI nahi hai — Postman/`curl` se test karna hoga. Bina MongoDB ke chalne par connection error aayega.
+   - **Step 4b — Login (`200` + JWT token):**
+     ```bash
+     curl -X POST http://localhost:4006/api/v1/auth/login \
+       -H "Content-Type: application/json" \
+       -d '{"email":"shruti0916choudhary@gmail.com","password":"password123"}'
+     ```
+   - **Step 4c — Bina Token Protected Profile (`401 Unauthorized`):**
+     ```bash
+     curl http://localhost:4006/api/v1/auth/profile
+     ```
+   - **Step 4d — Student JWT ke Saath Profile (`200 OK`) & Admin Route (`403 Forbidden`):**
+     ```bash
+     curl http://localhost:4006/api/v1/auth/profile -H "Authorization: Bearer <STUDENT_TOKEN>"
+     curl http://localhost:4006/api/v1/auth/admin -H "Authorization: Bearer <STUDENT_TOKEN>"
+     ```
+   - **Step 4e — Admin Register & Admin Route (`200 OK`):**
+     ```bash
+     curl -X POST http://localhost:4006/api/v1/auth/register \
+       -H "Content-Type: application/json" \
+       -d '{"name":"SCSE Admin","email":"admin@galgotiasuniversity.edu.in","password":"adminpassword123","role":"admin","admissionNo":"FAC001"}'
+     # Login se mila <ADMIN_TOKEN> use karein:
+     curl http://localhost:4006/api/v1/auth/admin -H "Authorization: Bearer <ADMIN_TOKEN>"
+     ```
+
+- **Kya Hoga:** `bcryptjs` password hashing, HS256 JWT signing/verification, `401` missing/invalid token guard, aur `403`/`200` role guard kaam karega.
+- **Kya Nahi Hoga:** Koi frontend UI nahi hai — API testing `curl`/Postman se karni hogi.
 
 ---
 
-### Experiment 7 — Employee Document Management System (MERN + Multer)
+## Experiment 7 — Employee Document Management System (MERN + Multer)
+
 - **Folder:** `Experiment-07-Employee-Document-Management/` (`backend/` + `frontend/`)
-- **Kaise Run Hoga:**
-  1. Ensure MongoDB (`127.0.0.1:27017`) chal raha hai.
-  2. **Terminal 1 (Backend — port `4007`):**
-     ```bash
-     cd Experiment-07-Employee-Document-Management/backend
-     npm install
-     npm start
-     ```
-  3. **Terminal 2 (Frontend — port `5175`):**
-     ```bash
-     cd Experiment-07-Employee-Document-Management/frontend
-     npm install
-     npm run dev
-     ```
-  4. Browser me `http://localhost:5175` open karein. First time **Register** tab use karke account create karein (default values Shruti / `EMP1712` prefilled hain).
-- **Kya Hoga (Features):**
-  - JWT-protected upload (`POST /api/v1/documents/upload`), search & category filter (`GET /api/v1/documents`), safe download (`GET /api/v1/documents/:id/download`), aur delete (`DELETE /api/v1/documents/:id`).
-  - Sirf `.pdf`, `.docx`, `.png`, `.jpg/.jpeg` (max **5 MB**) allowed hain; `.exe` ya unsupported files `HTTP 400` se reject hoti hain.
-- **Kya Nahi Hoga:**
-  - Backend start kiye bina frontend login/upload kaam nahi karega. Uploaded files local `backend/uploads/` folder me save hoti hain (cloud S3 storage nahi hai).
+
+### Step-by-Step Kaise Run Hoga
+1. Ensure karein ki MongoDB (`127.0.0.1:27017`) chal raha hai.
+2. **Terminal 1 — Backend Start Karein (Port `4007`):**
+   ```bash
+   cd Experiment-07-Employee-Document-Management/backend
+   cp .env.example .env
+   npm install
+   npm start
+   ```
+   Output: `MongoDB connected for Employee Document Vault` aur `Document Vault API running on port 4007`.
+3. **Terminal 2 — Frontend Start Karein (Port `5175`):**
+   ```bash
+   cd Experiment-07-Employee-Document-Management/frontend
+   npm install
+   npm run dev
+   ```
+4. **Browser me Open & Test Karein (`http://localhost:5175`):**
+   - Pehli baar **Register** tab par click karein (`Shruti`, `EMP1712`, `Engineering`, `shruti0916choudhary@gmail.com` prefilled hain) aur **Create Account** click karein. *(Baad me `Login` tab use kar sakti hain.)*
+   - Left form me Document Title daalein, Category choose karein, aur `.pdf`/`.docx`/`.png`/`.jpg` file (max 5 MB) select karke **Upload Document** click karein.
+   - Right side table me **Search**, **Category Filter**, **Download**, aur **Delete** test karein.
+   - Rejection test karne ke liye koi `.exe` ya `.txt` file upload karne ki koshish karein — server `HTTP 400` error message dikhayega.
+
+- **Kya Hoga:** Authenticated JWT file upload, Multer extension + MIME allowlist, 5 MB cap, path-safe download, aur delete kaam karega.
+- **Kya Nahi Hoga:** Backend ke bina login/upload nahi chalega. Files local `backend/uploads/` me save hoti hain, cloud storage me nahi.
 
 ---
 
-### Experiment 8 — Student Course Registration System (MERN)
+## Experiment 8 — Student Course Registration System (MERN)
+
 - **Folder:** `Experiment-08-Student-Course-Registration/` (`backend/` + `frontend/`)
-- **Kaise Run Hoga:**
-  1. Ensure MongoDB (`127.0.0.1:27017`) chal raha hai.
-  2. **Terminal 1 (Backend — port `4008`):**
-     ```bash
-     cd Experiment-08-Student-Course-Registration/backend
-     npm install
-     npm start
-     ```
-     *(Startup par 5 semester courses automatically MongoDB me seed ho jate hain.)*
-  3. **Terminal 2 (Frontend — port `5176`):**
-     ```bash
-     cd Experiment-08-Student-Course-Registration/frontend
-     npm install
-     npm run dev
-     ```
-  4. Browser me `http://localhost:5176` open karein aur **Register & Enter** (prefilled for Shruti `23SCSE1011712`) par click karein.
-- **Kya Hoga (Features):**
-  - Live Course Catalog (`/catalog`) with real-time seat count updates.
-  - Duplicate enrollment protection (`409 Conflict`), seat capacity check, aur **24-credit limit** validation.
-  - My Registered Courses (`/my-courses`) page showing total credits and **Drop Course** functionality.
-- **Kya Nahi Hoga:**
-  - Admin course creation UI nahi hai (courses `seedCourses.js` se automatically populate hote hain). Backend ke bina catalog load nahi hoga.
+
+### Step-by-Step Kaise Run Hoga
+1. Ensure karein ki MongoDB (`127.0.0.1:27017`) chal raha hai.
+2. **Terminal 1 — Backend Start Karein (Port `4008`):**
+   ```bash
+   cd Experiment-08-Student-Course-Registration/backend
+   cp .env.example .env
+   npm install
+   npm start
+   ```
+   *(Backend start hote hi 5 semester courses automatically MongoDB me seed ho jate hain.)*
+3. **Terminal 2 — Frontend Start Karein (Port `5176`):**
+   ```bash
+   cd Experiment-08-Student-Course-Registration/frontend
+   npm install
+   npm run dev
+   ```
+4. **Browser me Open & Test Karein (`http://localhost:5176`):**
+   - Pehli baar **Register & Enter** click karein (Shruti / `23SCSE1011712` / Section `52` prefilled hai; next time **Login** tab use karein).
+   - **Course Catalog** (`/catalog`) me kisi course par **Enroll** click karein -> `Seats Left` 1 kam ho jayega aur button `Enrolled` ho jayega.
+   - Top bar se **My Registered Courses** (`/my-courses`) kholein -> enrolled courses aur `Total Credits: X / 24` dikhega, aur **Drop Course** se course drop kar sakti hain.
+
+- **Kya Hoga:** Live seat decrement, compound unique index se duplicate enrollment rok (`409 Conflict`), 24-credit limit check, aur course drop kaam karega.
+- **Kya Nahi Hoga:** Frontend me naya course create karne ka Admin form nahi hai (courses `backend/seedCourses.js` se automatically seed hote hain).
 
 ---
 
-### Experiment 9 — LibraTrack Production-Ready MERN Application
+## Experiment 9 — LibraTrack Production-Ready MERN Application
+
 - **Folder:** `Experiment-09-LibraTrack-MERN-App/` (`backend/` + `frontend/`)
-- **Kaise Run Hoga:**
-  1. Ensure MongoDB (`127.0.0.1:27017`) chal raha hai.
-  2. **Terminal 1 (Backend — port `4009`):**
-     ```bash
-     cd Experiment-09-LibraTrack-MERN-App/backend
-     npm install
-     npm start
-     ```
-     *(Startup par 5 books aur ek Librarian Admin user automatically seed ho jata hai: `librarian@galgotiasuniversity.edu.in` / `admin123`.)*
-  3. **Terminal 2 (Frontend — port `5177`):**
-     ```bash
-     cd Experiment-09-LibraTrack-MERN-App/frontend
-     npm install
-     npm run dev
-     ```
-  4. Browser me `http://localhost:5177` open karein:
-     - **Student flow:** Register/Login as Shruti (`23SCSE1011712`) -> Catalog se book issue karein -> `My Issued Books` se return karein.
-     - **Admin flow:** `librarian@galgotiasuniversity.edu.in` / `admin123` se login karein -> `Admin` tab par new books add/delete karein.
-- **Kya Hoga (Features):**
-  - `helmet` security headers, `express-rate-limit` (100 req / 15 min on auth), strict `CLIENT_URL` CORS allowlist, `100kb` JSON limit, `/api/v1/health` probe, JWT interceptors, aur Student/Admin role separation.
-- **Kya Nahi Hoga:**
-  - Agar aap frontend ko `5177` ke alawa kisi aur port par chalayenge toh CORS block karega jab tak `backend/.env` me `CLIENT_URL` update na karein.
+
+### Step-by-Step Kaise Run Hoga
+1. Ensure karein ki MongoDB (`127.0.0.1:27017`) chal raha hai.
+2. **Terminal 1 — Backend Start Karein (Port `4009`):**
+   ```bash
+   cd Experiment-09-LibraTrack-MERN-App/backend
+   cp .env.example .env
+   npm install
+   npm start
+   ```
+   Output: `LIBRATRACK SERVER RUNNING AT PORT 4009`
+   *(Startup par 5 books aur ek seeded Admin Librarian account automatically create hota hai: `librarian@galgotiasuniversity.edu.in` / `admin123`.)*
+3. **Terminal 2 — Frontend Start Karein (Port `5177`):**
+   ```bash
+   cd Experiment-09-LibraTrack-MERN-App/frontend
+   cp .env.example .env
+   npm install
+   npm run dev
+   ```
+4. **Browser me Test Karein (`http://localhost:5177`):**
+   - **Student Flow:**
+     1. Register/Login karein (`Shruti`, `23SCSE1011712`, `shruti0916choudhary@gmail.com`).
+     2. **Catalog** (`/catalog`) me search/category filter test karein aur kisi book par **Issue Book** click karein (`Book issued for 14 days`).
+     3. **My Issued Books** (`/my-books`) me due date dekhein aur **Return Book** click karke return karein.
+   - **Admin Flow:**
+     1. **Logout** click karein -> **Login** tab par `librarian@galgotiasuniversity.edu.in` / `admin123` se sign in karein.
+     2. Top nav me **Admin** tab (`/admin`) khul jayega jahan se new books add ya delete kar sakti hain.
+   - **Health Check:** Browser ya `curl` se `http://localhost:4009/api/v1/health` open karke JSON check karein.
+
+- **Kya Hoga:** `helmet`, `express-rate-limit`, strict `CLIENT_URL` CORS allowlist, `100kb` payload limit, JWT Axios interceptor, aur Student/Admin RBAC sab kaam karega.
+- **Kya Nahi Hoga:** Agar frontend `5177` ke alawa kisi aur port par chalaya toh CORS reject karega jab tak `backend/.env` ke `CLIENT_URL` me woh port add na karein.
 
 ---
 
-### Experiment 10 — Cloud Deployment Configuration & Report (MongoDB Atlas, Render, Vercel/Netlify)
+## Experiment 10 — Cloud Deployment Report & Manifests (Atlas + Render + Vercel/Netlify)
+
 - **Folder:** `Experiment-10-Cloud-Deployment-Report/`
 - **Files:** `DEPLOYMENT_REPORT.md`, `render.yaml`, `vercel.json`, `public/_redirects`, `corsOptions.js`
-- **Kaise Use Hoga:**
-  - Yeh **deployment config + report folder** hai (`Experiment-09-LibraTrack-MERN-App` ko cloud par deploy karne ke liye).
-  - `DEPLOYMENT_REPORT.md` me MongoDB Atlas, Render (`render.yaml`), aur Vercel (`vercel.json`) / Netlify (`public/_redirects`) ke complete provisioning steps aur environment variables documented hain.
-- **Kya Nahi Hoga:**
-  - Is folder ke andar koi runnable Node/React app ya `package.json` nahi hai — yeh sirf deployment descriptors aur report files rakhta hai. Live cloud URLs (`libratrack-sc.vercel.app`, `libratrack-sc-api.onrender.com`) tabhi live chalenge jab aap GitHub repo push karke Render/Vercel par deploy karengi.
+
+### Step-by-Step Kaise Use / Deploy Karein
+1. **Report Padhein:** `Experiment-10-Cloud-Deployment-Report/DEPLOYMENT_REPORT.md` open karein.
+2. **MongoDB Atlas Setup:**
+   - MongoDB Atlas par free `M0` cluster banayein, database user create karein, aur `mongodb+srv://...` connection string copy karein.
+3. **Render Backend Deploy (Experiment 9 backend ke liye):**
+   - GitHub repo ko Render se connect karein (`render.yaml` reference ke saath), Root Directory `Experiment-09-LibraTrack-MERN-App/backend`, Build Command `npm install`, Start Command `node index.js`, Health Check `/api/v1/health`.
+   - Environment variables (`DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL`) set karein.
+4. **Vercel / Netlify Frontend Deploy (Experiment 9 frontend ke liye):**
+   - Root Directory `Experiment-09-LibraTrack-MERN-App/frontend`, Build Command `npm run build`, Output Directory `dist`.
+   - `VITE_API_BASE_URL` me Render API URL set karein aur SPA routing ke liye `vercel.json` / `public/_redirects` copy karein.
+
+- **Kya Hoga:** Complete cloud deployment architecture, security checklist, environment table, aur platform config files ready milenge.
+- **Kya Nahi Hoga:** Is folder me koi local `npm start` server nahi hai — yeh deployment configuration aur report documentation folder hai. Report me diye target URLs (`libratrack-sc.vercel.app`, etc.) tabhi live honge jab aap Render/Vercel par actually deploy karengi.
 
 ---
 
-### Experiment 11 — Responsive Student Information Webpage (ES6+ Features)
+## Experiment 11 — Responsive Student Information Webpage (All Major ES6 Features)
+
 - **Folder:** `Experiment-11-Student-Info-ES6/`
 - **Files:** `index.html`, `css/style.css`, `js/data.js`, `js/Student.js`, `js/main.js`
-- **Kaise Run Hoga:**
-  - Kyunki `index.html` me `<script type="module" src="js/main.js">` use hua hai, ise **local HTTP server** ke through open karein:
-    ```bash
-    cd Experiment-11-Student-Info-ES6
-    npx serve .
-    ```
-    (Ya Python se `python3 -m http.server 8080` aur `http://localhost:8080` open karein, ya VS Code **Live Server** use karein.)
-- **Kya Hoga (Features):**
-  - ES6 `Person` base class & `Student` subclass (`extends`, `super`), default/rest/spread operators, `Map` branch-wise CGPA summary, `Set` unique skills count, `Promise` + `async/await`, `map`/`filter`/`reduce`, aur live Add Student form + search/branch filter/sort.
-- **Kya Nahi Hoga:**
-  - **Double-click (`file://` protocol) se directly open karne par ES6 modules CORS error dekar load nahi honge** — HTTP server zaroori hai. Naye added students refresh par reset ho jate hain (in-memory array hai, backend nahi).
+
+### Step-by-Step Kaise Run Hoga
+1. Terminal me folder open karein:
+   ```bash
+   cd Experiment-11-Student-Info-ES6
+   ```
+2. **Local HTTP Server Start Karein** (koi bhi ek option):
+   - **Option A (Python — Mac/Linux/Windows):**
+     ```bash
+     python3 -m http.server 8080
+     ```
+   - **Option B (Node):**
+     ```bash
+     npx serve . -l 8080
+     ```
+   - **Option C (VS Code):** `index.html` par right-click -> **Open with Live Server**.
+3. Browser me `http://localhost:8080` open karein.
+4. **Test Karein:**
+   - Top analytics cards (`Total Students`, `Average CGPA`, `Unique Skills (Set)`, `Top Performer`), branch-wise `Map` pills, aur dark ES6 console output dekhein.
+   - Search box, Branch filter, Sort dropdown (`Highest CGPA` / `Name A-Z`), aur **Add Student Record** form test karein.
+
+- **Kya Hoga:** ES6 `Person` -> `Student` inheritance, `Map`, `Set`, spread/rest, destructuring, `Promise`/`async`/`await`, aur `map`/`filter`/`reduce` live chalenge.
+- **Kya Nahi Hoga:** **Agar `index.html` ko bina HTTP server ke direct double-click (`file://...`) se open kiya toh ES6 `<script type="module">` CORS error dega aur data load nahi hoga.** Refresh karne par naye added records reset ho jate hain (no backend/DB).
 
 ---
 
-### Experiment 12 — Component-Based Student Dashboard (React)
+## Experiment 12 — Component-Based Student Dashboard (React)
+
 - **Folder:** `Experiment-12-Student-Dashboard-Components/frontend/`
-- **Files:** `src/App.jsx`, `src/data/studentData.js`, `src/components/` (`Header.jsx`, `Sidebar.jsx`, `ProfileCard.jsx`, `CourseList.jsx`, `Footer.jsx`)
-- **Kaise Run Hoga:**
-  ```bash
-  cd Experiment-12-Student-Dashboard-Components/frontend
-  npm install
-  npm run dev
-  ```
-  Browser me Vite URL (`http://localhost:5173`) open karein.
-- **Kya Hoga (Features):**
-  - Five modular React components (`Header`, `Sidebar`, `ProfileCard`, `CourseList`, `Footer`) synced via props & state for **Shruti (`23SCSE1011712`, Sec 52)**, with live search, sidebar tab switching (`Overview`, `Course List`, `Student Profile`), aur status filter (`All`, `Active`, `Completed`).
-- **Kya Nahi Hoga:**
-  - Backend ya login authentication nahi hai; course/profile data static `studentData.js` se aata hai.
+- **Components:** `Header.jsx`, `Sidebar.jsx`, `ProfileCard.jsx`, `CourseList.jsx`, `Footer.jsx`
+
+### Step-by-Step Kaise Run Hoga
+1. Frontend folder me jaayein:
+   ```bash
+   cd Experiment-12-Student-Dashboard-Components/frontend
+   ```
+2. Dependencies install karein:
+   ```bash
+   npm install
+   ```
+3. Dev server start karein:
+   ```bash
+   npm run dev
+   ```
+4. Browser me Vite URL (`http://localhost:5173`) open karein.
+5. **Test Karein:**
+   - Top search bar me subject name/code (e.g. `MERN` ya `R1UC702T`) search karein.
+   - Sidebar se `Overview`, `Course List`, `Student Profile` tabs switch karein.
+   - Course List ke upar `All`, `Active`, `Completed` filter buttons test karein.
+
+- **Kya Hoga:** Sabhi 5 modular React components Shruti (`23SCSE1011712`, Section `52`) ke profile aur courses ke saath live state sync karenge.
+- **Kya Nahi Hoga:** Koi backend API, database, ya authentication nahi hai — data `src/data/studentData.js` se aata hai.
