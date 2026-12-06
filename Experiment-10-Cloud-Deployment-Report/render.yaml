@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: libratrack-sc-api
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4009
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        value: https://libratrack-sc.vercel.app,https://libratrack-sc.netlify.app

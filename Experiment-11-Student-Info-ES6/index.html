@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Information Portal | ES6 JavaScript</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1>Student Information Webpage (ES6 Modules)</h1>
+      <p>Demonstrating ES6 classes, inheritance, destructuring, spread/rest, Set, Map, and async/await.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel" aria-label="Analytics Summary">
+      <div id="analyticsBar" class="analytics-grid"></div>
+      <pre id="es6Console" class="es6-output"></pre>
+    </section>
+
+    <section class="panel controls-bar" aria-label="Search and Filters">
+      <input type="text" id="searchInput" placeholder="Search by name, admission no., or skill..." />
+      <select id="branchFilter" aria-label="Filter by branch">
+        <option value="ALL">All Branches</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort students">
+        <option value="cgpa-desc">Sort: Highest CGPA</option>
+        <option value="name-asc">Sort: Name (A - Z)</option>
+      </select>
+    </section>
+
+    <section class="content-split">
+      <div id="studentGrid" class="student-grid" aria-live="polite"></div>
+
+      <aside class="panel form-panel">
+        <h2>Add Student Record</h2>
+        <form id="addStudentForm">
+          <label for="newId">Admission No.</label>
+          <input type="text" id="newId" placeholder="e.g., 23SCSE1011800" required />
+
+          <label for="newName">Full Name</label>
+          <input type="text" id="newName" placeholder="Student name" required />
+
+          <label for="newEmail">University Email</label>
+          <input type="email" id="newEmail" placeholder="name@galgotiasuniversity.edu.in" required />
+
+          <label for="newBranch">Branch</label>
+          <select id="newBranch">
+            <option value="CSE">CSE</option>
+            <option value="AI & ML">AI &amp; ML</option>
+            <option value="Cyber Security">Cyber Security</option>
+          </select>
+
+          <div class="inline-fields">
+            <div>
+              <label for="newSection">Section</label>
+              <input type="text" id="newSection" value="52" required />
+            </div>
+            <div>
+              <label for="newCgpa">CGPA</label>
+              <input type="number" id="newCgpa" step="0.1" min="0" max="10" value="8.0" required />
+            </div>
+          </div>
+
+          <label for="newSkills">Skills (comma separated)</label>
+          <input type="text" id="newSkills" placeholder="React, Express, MongoDB" />
+
+          <button type="submit" class="submit-btn">Add Student</button>
+          <p id="formFeedback" class="feedback"></p>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Galgotias University &mdash; MERN Stack Development (R1US701B) | Experiment 11 | Shruti (23SCSE1011712, Section 52)</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
